@@ -1,0 +1,57 @@
+import random
+
+cardapio = {
+    "lanches": {
+        "1": {"nome": "X-Burguer", "preco": 23.90},
+        "2": {"nome": "X-Salada", "preco": 21.90},
+        "3": {"nome": "X-Bacon", "preco": 25.90},
+        "4": {"nome": "X-Egg", "preco": 24.90},
+        "5": {"nome": "X-Tudo", "preco": 30.00}
+    },
+    "bebidas": {
+        "1": {"nome": "Coca-Cola", "preco": 5.00},
+        "2": {"nome": "Guaraná", "preco": 4.50},
+        "3": {"nome": "Suco", "preco": 6.00},
+        "4": {"nome": "Fanta", "preco": 5.50},
+        "5": {"nome": "Água", "preco": 3.00}
+    },
+    "acompanhamentos": {
+        "1": {"nome": "Batata Frita", "preco": 10.00},
+        "2": {"nome": "Onion Rings", "preco": 12.00},
+        "3": {"nome": "Salada", "preco": 8.00},
+        "4": {"nome": "Nuggets", "preco": 9.00},
+        "5": {"nome": "Nenhum", "preco": 0.00}
+    }
+}
+
+while True:
+    nome = input("\nOlá, seja bem-vindo(a)! Digite seu nome para fazer seu pedido: ")
+    print(f"Seja bem-vindo {nome}! Faça seu pedido:")
+
+    lnc = input("1 - X-Burguer\n2 - X-Salada\n3 - X-Bacon\n4 - X-Egg\n5 - X-Tudo\nDigite aqui o número do lanche: ")
+    bbd = input("1 - Coca-Cola\n2 - Guaraná\n3 - Suco\n4 - Fanta\n5 - Água\nDigite aqui o número da bebida: ")
+    acmp = input("1 - Batata Frita\n2 - Onion Rings\n3 - Salada\n4 - Nuggets\n5 - Nenhum\nDigite aqui o númerodo acompanhamento: ")
+
+    escolha_lanche = cardapio["lanches"].get(lnc, {"nome": "Opção Inválida", "preco": 0})
+    escolha_bebida = cardapio["bebidas"].get(bbd, {"nome": "Opção Inválida", "preco": 0})
+    escolha_acomp = cardapio["acompanhamentos"].get(acmp, {"nome": "Opção Inválida", "preco": 0})
+
+    total = escolha_lanche["preco"] + escolha_bebida["preco"] + escolha_acomp["preco"]
+
+    print("\n--- RESUMO DO PEDIDO ---")
+    print(f"Lanche: {escolha_lanche['nome']} (R$ {escolha_lanche['preco']:.2f})")
+    print(f"Bebida: {escolha_bebida['nome']} (R$ {escolha_bebida['preco']:.2f})")
+    print(f"Acomp.: {escolha_acomp['nome']} (R$ {escolha_acomp['preco']:.2f})")
+    print(f"VALOR TOTAL: R$ {total:.2f}")
+    print("------------------------")
+
+    confirmar = input("Seu pedido está correto? (sim/não): ").lower()
+
+    if confirmar == "sim":
+        senha = random.randint(100, 999)
+        print(f"\nObrigado {nome}! Seu pedido já está sendo preparado!")
+        print(f"Sua senha de retirada é: {senha}")
+        break
+    else:
+        print("\nVamos refazer seu pedido então!")
+        print("-" * 30)
